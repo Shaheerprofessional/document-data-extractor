@@ -1,4 +1,4 @@
-# Fine-Tuned Domain Extractor
+# Document-Data-Extractor
 
 **Turn PDFs, scans, photos and handwritten notes into clean, structured data (JSON, Excel, CSV, SQL).**
 
