@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      BACKEND: ${BACKEND:-rules}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on: [mlflow]
+  mlflow:
+    image: python:3.11-slim
+    command: sh -c "pip install -q mlflow && mlflow server --host 0.0.0.0 --port 5000"
+    ports: ["5000:5000"]

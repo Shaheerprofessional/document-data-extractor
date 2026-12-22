@@ -1,0 +1,7 @@
+-r requirements.txt
+torch>=2.2
+transformers>=4.44,<5
+peft>=0.12,<1
+accelerate>=0.33
+mlflow-skinny>=2.14
+sentencepiece>=0.2

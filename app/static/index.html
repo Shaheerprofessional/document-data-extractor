@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Domain Extractor</title><style>
+:root{color-scheme:light dark;--bg:#f6f4ef;--card:#fff;--ink:#16233b;--mute:#55627a;--line:#d9d6cc;--navy:#14284b;--teal:#0f766e;--on:#fff;--soft:#e6f2f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#16213a;--ink:#e8edf8;--mute:#a3b0c8;--line:#2c3b5e;--navy:#0b1224;--teal:#5eead4;--on:#0b1224;--soft:#123a3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:0 0 .5em}h2{font-size:1.9rem}
+.w{max-width:1040px;margin:auto;padding:0 20px}section{padding:56px 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}nav b{font-family:Georgia,serif;font-size:1.2rem}nav a{margin-left:18px;color:inherit;text-decoration:none}
+.hero{background:var(--navy);color:#f2f5fb;padding:8px 0 64px}.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:760px}.hero p{max-width:640px;color:#c5cfe2;font-size:1.15rem}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;border:1px solid var(--teal);background:var(--teal);color:var(--on);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}.card h3{font-size:1.1rem}.card p{margin:0;color:var(--mute)}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--on);font-weight:700;margin-bottom:10px}
+.alt{background:var(--soft)}
+#drop{border:2px dashed var(--teal);border-radius:8px;padding:28px;text-align:center;background:var(--card);cursor:pointer}
+#drop.on{background:var(--soft)}label{margin-right:16px}select{font:inherit;padding:6px}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{width:34%;background:var(--soft)}
+.miss{color:#b45309;font-style:italic}pre{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+#msg{min-height:1.6em;font-weight:600}.note{font-size:.9rem;color:var(--mute)}footer{padding:28px 0;background:var(--navy);color:#c5cfe2;font-size:.9rem}
+.view{display:none}.view.on{display:block}</style><script src="/static/xlsx.full.min.js"></script></head><body><div id="home" class="view on"><header class="hero"><div class="w"><nav><b>Domain Extractor</b><div><a href="#how">How it works</a><a href="#benefits">Benefits</a><a href="#upload">Try it</a></div></nav>
+<h1>Turn documents into structured data</h1>
+<p>Upload an invoice, résumé, financial statement, email or a handwritten note. Get clean, checked JSON that Excel, databases and software can use straight away, with no retyping.</p>
+<p><a class="btn" href="#upload">Start</a> <a class="btn o" href="#how">See how it works</a></p></div></header><section><div class="w"><h2>Why this exists</h2>
+<p>Most business information is stuck in PDFs, photos and notes. Typing it into a spreadsheet or system by hand is slow, expensive and easy to get wrong. This tool reads the document for you and returns only the fields you need, in a fixed, predictable format.</p>
+<div class="grid"><div class="card"><h3>Before</h3><p>“Please process invoice #INV-4092 from Acme Cloud Services dated Dec 18, 2026 for a total of $1,250.00.”</p></div>
+<div class="card"><h3>After</h3><p><code>{"vendor": "Acme Cloud Services", "invoice_number": "INV-4092", "date": "2026-12-18", "total_amount": "$1,250.00"}</code></p></div></div></div></section><section class="alt" id="how"><div class="w"><h2>How it works</h2><div class="grid">
+<div class="card"><span class="num">1</span><h3>Upload</h3><p>PDF, JPG, PNG, WEBP, BMP, TIFF or GIF. Scans, phone photos and handwriting are supported.</p></div>
+<div class="card"><span class="num">2</span><h3>Read</h3><p>The text layer is used when it exists. OCR reads scans and photos, and a vision model transcribes handwriting.</p></div>
+<div class="card"><span class="num">3</span><h3>Extract</h3><p>A fine-tuned language model fills a fixed schema, helped by retrieval of similar labelled examples. A rule-based mode works without any model.</p></div>
+<div class="card"><span class="num">4</span><h3>Verify and export</h3><p>Values not found in the source are dropped, and missing fields are shown as missing. Download JSON or CSV.</p></div></div></div></section><section class="alt" id="benefits"><div class="w"><h2>Benefits</h2><div class="grid">
+<div class="card"><h3>Saves time</h3><p>Seconds per document instead of minutes of typing.</p></div>
+<div class="card"><h3>Fewer errors</h3><p>Values must appear in the source. Missing data stays empty instead of being invented.</p></div>
+<div class="card"><h3>Handles real documents</h3><p>Digital PDFs, scans, photos and handwritten notes.</p></div>
+<div class="card"><h3>Ready to connect</h3><p>JSON, CSV, SQLite and a REST API with interactive documentation at API docs at /docs.</p></div>
+<div class="card"><h3>Measured quality</h3><p>Every change is tested and gated on accuracy in CI. Experiments are tracked and usage is monitored.</p></div>
+<div class="card"><h3>Your control</h3><p>Runs on your own server. Image data leaves it only when handwriting transcription is switched on.</p></div></div></div></section><section><div class="w"><h2>Who it helps</h2><div class="grid">
+<div class="card"><h3>Finance and accounting</h3><p>Invoice capture and report summaries.</p></div>
+<div class="card"><h3>Recruitment</h3><p>Turn résumés into searchable candidate records.</p></div>
+<div class="card"><h3>Operations</h3><p>Sort emails and forms into trackers and databases.</p></div></div></div></section><footer><div class="w">Built with FastAPI, a LoRA fine-tuned LLM, retrieval (RAG), Tesseract OCR, MLflow, Prometheus, Docker and GitHub Actions.</div></footer></div><div id="app" class="view"><section id="try"><div class="w"><p><a href="#">← Back to home</a></p><h2>Try it</h2>
+<div id="drop" tabindex="0" role="button" aria-label="Choose a file"><b>Drop files here or select to browse</b><br><span class="note" id="fname">PDF or image files, several at once</span><input type="file" id="f" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.gif,application/pdf,image/*"></div>
+<p><label>Document type <select id="t"><option value="">Detect automatically</option><option>invoice</option><option>resume</option><option>financial</option><option>email</option></select></label>
+<label><input type="checkbox" id="hw"> Handwritten note</label></p>
+<button class="btn" id="go">Extract data</button><p id="msg" role="status"></p><div id="res"></div>
+<details><summary>Text read from the file</summary><pre id="src"></pre></details>
+<p class="note">Choose Download Excel after extracting. Always review important results before relying on them. Extraction can be wrong, especially for photos and handwriting.</p></div></section></div><script>
+const $=i=>document.getElementById(i),el=(n,x,c)=>{const e=document.createElement(n);e.textContent=x;if(c)e.className=c;return e};
+const FIELDS={invoice:["vendor","invoice_number","date","total_amount"],resume:["name","email","phone","skills"],financial:["company","period","revenue","net_profit"],email:["sender","subject","date"]};
+const rows=[],drop=$('drop');
+function route(){const a=location.hash==='#upload';$('home').classList.toggle('on',!a);$('app').classList.toggle('on',a);if(a)scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+drop.onclick=()=>$('f').click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('f').click()}};
+$('f').onchange=()=>{const n=$('f').files.length;if(n)$('fname').textContent=n===1?$('f').files[0].name:n+' files selected'};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');$('f').files=e.dataTransfer.files;$('f').onchange()};
+const cell=v=>v==null?'':Array.isArray(v)?v.join('; '):String(v);
+function json(){save('extracted-data.json',JSON.stringify(rows.map(({file,doc_type,data})=>({file,doc_type,data})),null,2),'application/json')}
+function xlsx(){if(!window.XLSX){$('msg').textContent='The Excel library did not load. Check your connection.';return}
+const wb=XLSX.utils.book_new();for(const t of [...new Set(rows.map(x=>x.doc_type))]){const aoa=[['file',...FIELDS[t]],...rows.filter(x=>x.doc_type===t).map(x=>[x.file,...FIELDS[t].map(k=>cell(x.data[k]))])],ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=aoa[0].map(()=>({wch:24}));XLSX.utils.book_append_sheet(wb,ws,t)}
+save('extracted-data.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+function render(){const r=$('res');r.textContent='';if(!rows.length)return;const bar=document.createElement('p');
+for(const [t,f,c] of [['Download Excel (.xlsx)',xlsx,'btn'],['Download JSON',json,'btn o'],['Clear results',()=>{rows.length=0;$('src').textContent='';render();$('msg').textContent=''},'btn o']]){const b=el('button',t,c);b.style.margin='0 8px 8px 0';b.onclick=f;bar.append(b)}
+r.append(bar);for(const x of rows){const tb=document.createElement('table');for(const k of FIELDS[x.doc_type]){const tr=tb.insertRow();tr.append(el('th',k.replace(/_/g,' ')));const v=x.data[k];tr.append(v==null?el('td','not found','miss'):el('td',cell(v)))}r.append(el('h3',x.file+' ('+x.doc_type+')'),tb)}}
+$('go').onclick=async()=>{const files=[...$('f').files];if(!files.length){$('msg').textContent='Choose at least one file first.';return}
+$('go').disabled=true;const errs=[];
+for(const [i,file] of files.entries()){$('msg').textContent='Reading '+(i+1)+' of '+files.length+': '+file.name+'…';
+try{const d=await extractFile(file);rows.push({file:file.name,doc_type:d.doc_type,data:d.data});$('src').append('=== '+file.name+' ===\n'+d.source+'\n\n')}catch(e){errs.push(file.name+': '+(e&&e.message?e.message:'failed'))}}
+render();$('msg').textContent=errs.length?'Some files failed: '+errs.join(' | '):'Done. '+rows.length+' document(s) ready to download.';$('go').disabled=false};
+
+function save(name,data,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;a.click()}
+async function extractFile(file){const q=new URLSearchParams();if($('t').value)q.set('doc_type',$('t').value);if($('hw').checked)q.set('handwritten','true');
+const body=new FormData();body.append('file',file);const r=await fetch('/extract-file?'+q,{method:'POST',body}),d=await r.json();if(!r.ok)throw Error(d.detail);
+return{doc_type:d.doc_type,data:d.data,source:d.source_text}}
+</script></body></html>
