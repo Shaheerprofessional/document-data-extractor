@@ -95,7 +95,6 @@ pip install -r requirements-dev.txt
 pytest -q
 uvicorn app.main:app --reload
 ```
-Open <http://127.0.0.1:8000>.
 
 ### LLM and offline handwriting
 ```bash
